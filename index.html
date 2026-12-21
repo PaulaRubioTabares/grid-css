@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>Css Grid</title>
+</head>
+
+<body>
+
+
+    <main class="main__container">
+
+        <header class="header">
+            <h1 class="h1_header">Css Grid</h1>
+        </header>
+
+        <aside class="aside">
+
+            <ul class="aside__list">
+                <li class="aside__item"><a href="#grid" class="ancla__aside_item">Cuadrícula</a></li>
+                <li class="aside__item"><a href="#template__column_rows" class="ancla__aside_item">grid template
+                        columns/rows</a></li>
+                <li class="aside__item"><a href="#min__max" class="ancla__aside_item">Minmax</a></li>
+                <li class="aside__item"><a href="#fr" class="ancla__aside_item">Fr</a></li>
+                <li class="aside__item"><a href="#repeat" class="ancla__aside_item">Repeat</a></li>
+                <li class="aside__item"><a href="#gap" class="ancla__aside_item">Gap</a></li>
+                <li class="aside__item"><a href="#span" class="ancla__aside_item">Span</a></li>
+                <li class="aside__item"><a href="#auto__flow" class="ancla__aside_item">grid auto flow</a></li>
+                <li class="aside__item"><a href="#template__area" class="ancla__aside_item">grid template areas</a>
+                </li>
+                <li class="aside__item"><a href="#grid__template" class="ancla__aside_item">Gid template</a></li>
+            </ul>
+
+        </aside>
+
+        <!-- Contenedor de secciones y de los articles de las propiedades -->
+        <section class="section__container">
+
+            <!-- Nuevo article -->
+            <article class="article__propiedad">
+                <!-- Cuadrícula grid-->
+                <h2 id="grid" class="h2__section">Cuadrícula</h2>
+                <p>Cuando un contenedor se aplica la propiedad de display grid, su objetivo es crear una cuadrícula en
+                    la que se distribuyan los elementos hijos de ese contenedor</p>
+                <figure class="figure">
+                    <img src="assets/img/Rejilla Grid.PNG" alt="imagen Rejilla grid" class="img__grid_rejilla">
+                    <figcaption>
+                        En esta imagen se tiene una rejilla de:
+                        <span class="hijo">4 Filas</span> Y
+                        <span class="padre">5 Columnas</span>
+                    </figcaption>
+                </figure>
+                <hr>
+                <p>Pero inicialmente no basta cn colocar la propiedad display grid, hay que indicar cuantas columnas va
+                    a tener el contenedor si no el contenedor no tendrá ningún cambio:</p>
+                <div class="grid__container">
+                    <div class="grid__item">item 1</div>
+                    <div class="grid__item">item 2</div>
+                    <div class="grid__item">item 3</div>
+                    <div class="grid__item">item 4</div>
+                </div>
+
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+            <!-- Nuevo artículo -->
+            <article class="article__propiedad">
+                <!-- Grid template -->
+                <h2 id="template__column_rows">grid temple columns/row</h3>
+                    <p class="padre">Propiedad para el contenedor padre</p>
+                    <p>Estas propiedades se trabajan con unidades fijas(px) o flexibles(%)</p>
+
+                    <hr>
+                    <!-- Grid template columns -->
+                    <h3>grid template columns:</h3>
+                    <p>Con esta propiedad se definen la cantidad de columnas indicando cuanto va a medir cada una</p>
+                    <p>Ejemplo: grid-template-columns: <strong>25% 15% 10% 50%;</strong> </p>
+                    <!-- contenedor grid -->
+                    <div class="grid__container template_column">
+                        <div class="grid__item">1</div>
+                        <div class="grid__item">2</div>
+                        <div class="grid__item">3</div>
+                        <div class="grid__item">4</div>
+                        <div class="grid__item">5</div>
+                        <div class="grid__item">6</div>
+                        <div class="grid__item">7</div>
+                        <div class="grid__item">8</div>
+                    </div>
+                    <p>En donde se crean 4 columnas, cada una con un valor diferente</p>
+
+
+                    <hr>
+                    <!-- Grid template rows -->
+                    <h3>grid template rows:</h3>
+                    <p>Se define el tamaño de las filas, pero si háy más filas ó elementos de las definidas, se
+                        ajustarán al contenido</p>
+                    <p>Ejemplo: grid-template-rows: <strong>30px 50px 80px;</strong></p>
+                    <!-- contenedor grid -->
+                    <div class="grid__container template_rows">
+                        <div class="grid__item">1</div>
+                        <div class="grid__item">2</div>
+                        <div class="grid__item">3</div>
+                        <div class="grid__item">4</div>
+                        <div class="grid__item">5</div>
+                        <div class="grid__item">6<br>
+                            Lorem ipsum dolor, <br> sit amet consectetur adipisicing</div>
+                        <div class="grid__item">7</div>
+                    </div>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+
+
+            <!-- Nuevo artículo-->
+            <article class="article__propiedad">
+                <h2 id="column__row">Grid column / row</h2>
+                <p class="hijo">Propiedad contenedor hijo</p>
+                <p>Otra característica de la propiedad grid, es que permite definir en que fila o columna inicia y/o
+                    termina el elemento hijo teniendo en cuenta su enumeración</p>
+
+
+                <hr>
+                <!-- column start / end -->
+                <h3>Grid column start/end</h3>
+                <p><strong>Grid column start</strong> Como su nombre lo indica, será la columna en la que inicia ese
+                    elemento</p>
+                <p><strong>Grid column end</strong> Como su nombre lo indica, será la columna en la que termina ese
+                    elemento</p>
+                <p>Ejemplo: <br>
+                    Elemento 8: <br>
+                    grid-column-start: 2; <br>
+                    grid-column-end: 4; <br>
+                    o <br>
+                    <strong>
+                        grid-column: 2/4; <br>
+                    </strong>
+                </p>
+                <div class="grid__container grid__container_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item  column_start">8</div>
+                </div>
+                <p>Se define que el elemento 8 inicia en la columna 2 y termine en la 4</p>
+
+
+                <hr>
+                <!-- row start / end -->
+                <h3>Grid row start/end</h3>
+                <p><strong>Grid row start</strong> Como su nombre lo indica, será la fila en la que inicia ese elemento
+                </p>
+                <p><strong>Grid row end</strong> Como su nombre lo indica, será la fila en la que termina ese
+                    elemento</p>
+                <p>Ejemplo: <br>
+                    Elemento 6: <br>
+                    grid-row-start: 2; <br>
+                    grid-row-end: 4; <br>
+                    o <br>
+                    <strong>
+                        grid-row: 2/4; <br>
+                    </strong>
+
+                </p>
+                <div class="grid__container grid__container_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item row__start">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+                <p>Se define que el elemento 6 inicia en la fila 2 y termina en la fila 4</p>
+                <p>Aunque el elemento quedo en la primer columna</p>
+
+
+                <hr>
+
+                <h3>Grid column/row</h3>
+                <p>A un elemento se le pueden aplicar las dos propiedades a la vez y se puede <strong>incluso cambiar su
+                        ubicación</strong></p>
+                <p>Ejemplo: <br>
+                    Elemento 8: <br>
+                    <strong>
+                        grid-row: 1/3; <br>
+                        grid-column: 1/3; <br>
+                    </strong>
+
+                </p>
+                <div class="grid__container grid__container_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item row__column">8</div>
+                </div>
+                <p>Se define que el elemento 8 inicia en la fila 1 y termina en la fila 3 e inicia en la columna 1 y
+                    termina en la 3</p>
+
+                <p><strong>Nota: Si un elemento se llega a expandir más de la cantidad de filas o columnas de las que
+                        hay definidas con tamaño, grid crea una nueva fila o columna e intenta llenar los espacios
+                    </strong></p>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+
+            <!-- Nuevo artículo -->
+            <article class="article__propiedad">
+                <h2>Otras propiedades</h2>
+                <p class="padre">Propiedad para el contenedor padre</p>
+
+                <!-- grid-auto-row -->
+                <h3 id="auto__rows">grid-auto-row</h3>
+                <p>Si un contenedor padre va a tener filas indefinidas, para dar un tamaño a todas ellas se usa
+                    grid-auto-row</p>
+                <p>Ejemplo: grid-template-rows: 1fr 2fr <strong>grid-auto-row: 2fr</strong></p>
+                <div class="grid__container gap auto__row">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6 Pero si el contenido es mayor <br>
+                        Este se desborda <br>
+                        Lorem, ipsum dolor sit </div>
+                    <div class="grid__item">7</div>
+                </div>
+                <p>Si se llegan a agregar más filas, tendrán esa medida</p>
+
+
+                <hr>
+                <!-- minmax -->
+                <h3 id="min__max">MinMax</h3>
+                <p>Para evitar ese desbordamiento se usa la medida minmax, en donde se coloca una mínima y maxima medida
+                </p>
+                <p>Ejemplo: grid-template-rows: 1fr 2fr <strong>grid-auto-row: minmax(2fr, auto)</strong></p>
+                <div class="grid__container gap min_max">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6 <br>
+                        Al tener más contenido <br>
+                        Este ya <strong>no</strong> se desborda <br>
+                        Lorem, ipsum dolor sit </div>
+                    <div class="grid__item">7</div>
+                    <p>En este caso, como mínima medida debe tener 2fr y como maxima es auto (se ajusta al contenido)
+                    </p>
+                </div>
+
+
+                <hr>
+                <!-- fr -->
+                <h3 id="fr">fr</h3>
+                <p>Fr es una unidad de medida, su uso seria: 1fr = 1 fracción, 2fr = 2 fracciones del espacio total del
+                    contenedor</p>
+                <p>Ejemplo: grid-template-columns: <strong> 2fr 1fr 1fr;</strong></p>
+                <div class="grid__container unidad__fr">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+
+                <p>Si una columna tiene una medida fija como px, y a su vez se definen columnas con fr, fr se calcula
+                    con el espacio restante del contenedor</p>
+                <p>Ejemplo: grid-template-columns: <strong>2fr 100px 1fr;</strong></p>
+                <div class="grid__container unidad__fr_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+                <p>La columna de la mitad tiene una medida fija de 100px y la función fr calcula el espacio sobrante
+                    para definir 1fr y 2fr según ese espacio </p>
+                <p><strong>Nota:</strong> Si alguna de las filas que tiene definido como tamaño 1fr aumenta su
+                    contenido, por ende su tamaño, las fracciones se organizarán según ese nuevo 1fr</p>
+
+                <hr>
+                <!-- repeat -->
+                <h3 id="repeat">repeat</h3>
+                <p>Cuando hay varias columnas/filas de un mismo tamaño, se usa la función repeat, indicando la cantidad
+                    de veces que se repite, y el tamaño que van a tener</p>
+                <p>Ejemplo: grid-template-columns: <strong>repeat(2, 2fr) 1fr</strong></p>
+                <div class="grid__container repeat">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+
+
+                <hr>
+                <!-- Gap -->
+                <h3 id="gap">Gap</h3>
+                <p>Esta propiedad se divide en dos, <strong>row-gap y column-gap</strong> siendo el espacio que en
+                    columnas y fila entre los contenedores hijos, también esta su shorthand <strong>gap</strong> que
+                    toma ambos valores</p>
+                <p>Ejemplo: row-gap:5px; y column-gap:7px; = gap: 5px 7px;</p>
+                <div class="grid__container repeat gap">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+
+            <!-- Nuevo article -->
+            <article class="article__propiedad">
+                <h2 id="span">span</h2>
+                <p class="hijo">Propiedad para el contenedor hijo</p>
+                <p>Esta propiedad hace que un elemento se expanda <strong>N</strong> cantidad de filas o columnas</p>
+
+                <h3>span vertical</h3>
+                <p>Ejemplo: <strong>contenedor 6: <br>
+                        grid-row: span 2;</strong></p>
+                <div class="grid__container grid__container_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item span">6</div>
+                    <div class="grid__item">7</div>
+                    <div class="grid__item">8</div>
+                </div>
+                <p>De esta manera el elemento se "expande 2 bloques" y de esta manera, no se cambia de posición, en
+                    comparación al ejemplo de grid-row: 2/4; donde el elemento cambio de la columna 3 a la 1</p>
+
+                <hr>
+                <h3>span horizontal</h3>
+                <p>Ejemplo: <strong> contenedor 7: <br>
+                        grid-column: span 3;</strong></p>
+                <div class="grid__container grid__container_2">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                    <div class="grid__item">6</div>
+                    <div class="grid__item span__2">7</div>
+
+                </div>
+                <p>De esta manera el elemento se "expande 3 bloques" y de esta manera</p>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+
+            <!-- Nuevo article -->
+            <article class="article__propiedad">
+                <h2 id="auto__flow">auto flow</h2>
+                <p class="padre">Propiedad para el contenedor padre</p>
+                <p>Define si los elementos fluyen por filas (row, valor por defecto) o columnas (column), y permite usar
+                    dense para rellenar espacios vacíos automáticamente.</p>
+
+                <hr>
+                <h3>auto flow row</h3>
+                <p>valor por defecto, los elementos se ubican en orden en fila</p>
+                <p>Ejemplo: elemento 3 <strong>grid-row: 2 / 3;</strong> <br>
+                    <strong>grid-auto-flow: row dense;</strong>
+                </p>
+                <div class="grid__container grid__container_2 auto__flow_row">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item auto__flow_item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+
+                </div>
+                <p>Al elemento 3 cambiar a la fila 2, el elemento 4 cambia, según la fila, automáticamente para no dejar
+                    espacios </p>
+
+
+                <hr>
+                <h3>auto flow column</h3>
+                <p>valor por defecto, los elementos se ubican en orden en filas</p>
+                <p>Ejemplo: elemento 3 <strong>grid-row: 2 / 3;</strong> <br>
+                    <strong>grid-auto-flow: column dense;</strong>
+                </p>
+                <div class="grid__container grid__container_2 auto__flow_column">
+                    <div class="grid__item">1</div>
+                    <div class="grid__item">2</div>
+                    <div class="grid__item auto__flow_item">3</div>
+                    <div class="grid__item">4</div>
+                    <div class="grid__item">5</div>
+                </div>
+                <p>Ahora los elementos se ubican en orden pero según las columnas</p>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+            <!-- Nuevo article -->
+            <article class="article__propiedad">
+                <h2 id="template__area">grid template/area</h2>
+                <p>Dos propiedades, una para el contenedor padre (grid template area) y otra para el contenedor hijo
+                    (grid area)</p>
+                <hr>
+                <h3>grid template area</h3>
+                <p class="padre">Propiedad para el contenedor padre</p>
+                <p>Con esta propiedad se define en forma de matriz la ubicación de los elementos hijos mediante nombres
+                    a cada uno</p>
+                <p><strong>Ejemplo:</strong></p>
+                <figure class="figure">
+                    <img src="assets/img/grid template.PNG" alt="imagen grid template">
+                    <figcaption>
+                        En donde se crean 3 columnas y 3 filas
+                    </figcaption>
+                </figure>
+
+                <hr>
+                <h3>grid area</h3>
+                <p class="hijo">Propiedad para el contenedor hijo</p>
+                <p>El siguiente paso es colocar el nombre que le corresponde a cada contenedor hijo según se quiera
+                    ubicar dentro de la rejilla </p>
+
+                <p>Ejemplo: <br>
+                    Elemento <strong>1</strong>: grid-area <strong>: a ;</strong><br>
+                    Elemento <strong>2</strong>: grid-area <strong>: b ;</strong><br>
+                    Elemento <strong>3</strong>: grid-area <strong>: c ;</strong><br>
+                    Elemento <strong>4</strong>: grid-area <strong>: d ;</strong><br>
+                    Elemento <strong>5</strong>: grid-area <strong>: e ;</strong><br>
+                </p>
+
+
+                <div class="grid__container area__template">
+                    <div class="grid__item grid__area">1</div>
+                    <div class="grid__item grid__area">2</div>
+                    <div class="grid__item grid__area">3</div>
+                    <div class="grid__item grid__area">4</div>
+                    <div class="grid__item grid__area">5</div>
+                </div>
+                <p>Entonces cada elemento hijo se ubica según la matriz colocada el contenedor padre y según el nombre
+                    que se le de</p>
+                <p>Añadido a eso también se puede usar la propiedad grid-template-row/column para definir los tamaños de
+                    cada una de las filas o columnas</p>
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+            <!-- Nuevo article -->
+            <article class="article__propiedad">
+                <h2 id="grid__template">Grid template</h2>
+                <p class="padre">Propiedad para el contenedor padre</p>
+                <p>Finalmente se tiene el shorthand o la propiedad abreviada de grid, la cual es grid-template</p>
+                <p>Siendo la abreviación de las propiedades de: <br>
+                    <strong>grid template row</strong><br>
+                    <strong>grid template column</strong><br>
+                    <strong>Grid template area</strong><br>
+                </p>
+                <figure class="figure">
+                    <img src="assets/img/Grid Template RC.PNG" alt="imagen grid template medidas">
+                </figure>
+                <p>A su vez se usa grid area en cada elemento hijo del contenedor</p>
+                <p>Ejemplo: <br>
+                    Elemento <strong>1</strong>: grid-area <strong>: header ;</strong><br>
+                    Elemento <strong>2</strong>: grid-area <strong>: a ;</strong><br>
+                    Elemento <strong>3</strong>: grid-area <strong>: b ;</strong><br>
+                    Elemento <strong>4</strong>: grid-area <strong>: c ;</strong><br>
+                    Elemento <strong>5</strong>: grid-area <strong>: d ;</strong><br>
+                </p>
+                <div class="grid__container grid__template gap">
+                    <div class="grid__item template__item">1</div>
+                    <div class="grid__item template__item">2</div>
+                    <div class="grid__item template__item">3</div>
+                    <div class="grid__item template__item">4</div>
+                    <div class="grid__item template__item">5</div>
+
+                </div>
+                <p><strong>Nota:</strong> Con esto se pueden crear innumerables combinaciones para crear páginas, ademas
+                    que con la propiedad de <strong>display grid</strong>, también se pueden usar las propiedades de
+                    <strong>justify-content</strong> y de <strong>align-items</strong> en el contenedor que tenga esta
+                    propiedad
+                </p>
+
+            </article>
+            <!-- Fin nuevo artículo -->
+
+
+
+
+
+
+
+
+        </section>
+        <!-- Fin section -->
+
+
+
+
+    </main>
+
+    <footer class="footer">
+        Paula Rubio 2026
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
